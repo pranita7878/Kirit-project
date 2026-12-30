@@ -1,0 +1,356 @@
+
+/* ================================
+   WISHLIST PAGE
+================================ */
+
+.wishlist-page {
+  width: 100%;
+  max-width: 1250px;
+  min-height: 65vh;
+  margin: 0 auto;
+  padding: 55px 25px 75px;
+  box-sizing: border-box;
+  background: #ffffff;
+}
+
+/* ================================
+   HEADER
+================================ */
+
+.wishlist-header {
+  margin-bottom: 30px;
+  position: relative;
+}
+
+.wishlist-header h1 {
+  font-size: 34px;
+  font-weight: 750;
+  color: #253b2d;
+  margin: 0 0 10px;
+  letter-spacing: -1px;
+}
+
+.wishlist-header p {
+  font-size: 15px;
+  color: #78847b;
+  margin: 0;
+  line-height: 1.6;
+}
+
+/* ================================
+   SAVED COURSE COUNT
+================================ */
+
+.wishlist-count {
+  display: inline-flex;
+  align-items: center;
+  padding: 9px 17px;
+  margin-bottom: 25px;
+  background: #edf4ed;
+  color: #365a3e;
+  border-radius: 30px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* ================================
+   COURSE GRID
+================================ */
+
+.wishlist-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 25px;
+}
+
+/* ================================
+   COURSE CARD
+================================ */
+
+.wishlist-card {
+  background: #ffffff;
+  border: 1px solid #e8ede7;
+  border-radius: 15px;
+  overflow: hidden;
+  transition: transform 0.3s ease,
+              box-shadow 0.3s ease,
+              border-color 0.3s ease;
+}
+
+.wishlist-card:hover {
+  transform: translateY(-7px);
+  border-color: #cbd9ca;
+  box-shadow: 0 15px 35px rgba(39, 67, 45, 0.10);
+}
+
+/* Course Image */
+
+.wishlist-card img {
+  display: block;
+  width: 100%;
+  height: 205px;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.wishlist-card:hover img {
+  transform: scale(1.04);
+}
+
+/* ================================
+   COURSE CONTENT
+================================ */
+
+.wishlist-content {
+  padding: 22px;
+}
+
+.wishlist-content h2 {
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: #253b2d;
+  margin: 0 0 12px;
+
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.wishlist-content p {
+  font-size: 14px;
+  line-height: 1.7;
+  color: #7b857d;
+  margin: 0 0 15px;
+
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Price */
+
+.wishlist-content h3 {
+  font-size: 23px;
+  font-weight: 750;
+  color: #365c3d;
+  margin: 15px 0 20px;
+}
+
+/* ================================
+   ACTION BUTTONS
+================================ */
+
+.wishlist-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.wishlist-actions button,
+.wishlist-actions a {
+  flex: 1;
+  min-width: 0;
+  min-height: 43px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 12px;
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 650;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  box-sizing: border-box;
+}
+
+/* Remove Button */
+
+.remove-btn {
+  border: 1px solid #e9c9cd;
+  background: #fff7f7;
+  color: #c44c58;
+}
+
+.remove-btn:hover {
+  background: #c94c59;
+  border-color: #c94c59;
+  color: white;
+}
+
+/* View Courses Button */
+
+.view-btn {
+  background: #365a3e;
+  border: 1px solid #365a3e;
+  color: white;
+}
+
+.view-btn:hover {
+  background: #263f2c;
+  border-color: #263f2c;
+  transform: translateY(-2px);
+}
+
+/* ================================
+   EMPTY WISHLIST
+================================ */
+
+.empty-wishlist {
+  max-width: 650px;
+  margin: 55px auto 20px;
+  padding: 65px 25px;
+  text-align: center;
+  background: linear-gradient(145deg, #f6f9f4, #ffffff);
+  border: 1px solid #e8eee5;
+  border-radius: 18px;
+}
+
+.heart-icon {
+  width: 90px;
+  height: 90px;
+  margin: 0 auto 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fcebed;
+  color: #d64e5c;
+  border-radius: 50%;
+  font-size: 52px;
+}
+
+.empty-wishlist h2 {
+  color: #253b2d;
+  font-size: 25px;
+  margin: 0 0 12px;
+  font-weight: 750;
+}
+
+.empty-wishlist p {
+  color: #7b857d;
+  font-size: 15px;
+  margin: 0 0 27px;
+}
+
+.browse-btn {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  padding: 13px 25px;
+  border-radius: 7px;
+  background: #365a3e;
+  color: white;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 650;
+  transition: all 0.25s ease;
+}
+
+.browse-btn:hover {
+  background: #263f2c;
+  transform: translateY(-3px);
+  box-shadow: 0 7px 17px rgba(38, 63, 44, 0.18);
+}
+
+/* ================================
+   TABLET RESPONSIVE
+================================ */
+
+@media (max-width: 950px) {
+
+  .wishlist-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .wishlist-page {
+    padding: 40px 22px 60px;
+  }
+
+}
+
+/* ================================
+   MOBILE RESPONSIVE
+================================ */
+
+@media (max-width: 600px) {
+
+  .wishlist-page {
+    padding: 30px 15px 45px;
+  }
+
+  .wishlist-header h1 {
+    font-size: 27px;
+  }
+
+  .wishlist-header p {
+    font-size: 14px;
+  }
+
+  .wishlist-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .wishlist-card {
+    border-radius: 12px;
+  }
+
+  .wishlist-card img {
+    height: 195px;
+  }
+
+  .wishlist-content {
+    padding: 18px;
+  }
+
+  .wishlist-content h2 {
+    font-size: 18px;
+  }
+
+  .wishlist-actions {
+    gap: 8px;
+  }
+
+  .wishlist-actions button,
+  .wishlist-actions a {
+    font-size: 12px;
+    padding: 10px 7px;
+  }
+
+  .empty-wishlist {
+    margin-top: 35px;
+    padding: 45px 18px;
+  }
+
+  .empty-wishlist h2 {
+    font-size: 21px;
+  }
+
+}
+
+/* ================================
+   SMALL MOBILE
+================================ */
+
+@media (max-width: 360px) {
+
+  .wishlist-page {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  .wishlist-actions {
+    flex-direction: column;
+  }
+
+  .wishlist-actions button,
+  .wishlist-actions a {
+    width: 100%;
+    flex: auto;
+  }
+
+}

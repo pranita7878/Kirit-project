@@ -1,0 +1,23 @@
+<section class="contact-page">
+  <div class="contact-heading"><p class="kicker">LET'S TALK</p><h1>Questions? We're<br><em>happy to help.</em></h1><p>Need help choosing a course, or have a question about learning with EduPro? Send us a note.</p></div>
+  <div class="contact-layout">
+    <aside class="contact-aside"><div class="aside-item"><span class="aside-icon">✉</span><div><small>EMAIL</small><strong>hello&#64;edupro.example</strong><p>For course and general enquiries</p></div></div><div class="aside-item"><span class="aside-icon">◷</span><div><small>WHEN WE REPLY</small><strong>Monday – Friday</strong><p>We aim to get back within 1–2 working days.</p></div></div><div class="aside-note"><span>Good to know</span><p>This demo form opens your email app with your message prepared. Replace the sample email with your real support address before publishing.</p></div></aside>
+    <form class="contact-form" (ngSubmit)="submitForm()" #contactForm="ngForm">
+      <div class="form-title"><h2>Send us a message</h2><p>Fields marked * are required.</p></div>
+      <label for="name">Your name *</label><input id="name" name="name" [(ngModel)]="name" required placeholder="How should we address you?">
+      <label for="email">Email address *</label><input id="email" type="email" name="email" [(ngModel)]="email" required email placeholder="you@example.com">
+      <label for="topic">What can we help with?</label><select id="topic" name="topic" [(ngModel)]="topic"><option>Course question</option><option>Payment or checkout</option><option>Technical support</option><option>Feedback</option><option>Something else</option></select>
+      <label for="message">Your message *</label><textarea id="message" name="message" [(ngModel)]="message" required rows="5" placeholder="Tell us a little about what you need..."></textarea>
+      <button type="submit" [disabled]="contactForm.invalid">Prepare email <span>→</span></button>
+   @if (submitted) {
+  <p class="success-note">
+    Your message has been submitted successfully.
+  </p>
+  }
+
+  @if (errorMessage) {
+  <p class="success-note">{{ errorMessage }}</p>
+  }
+    </form>
+  </div>
+</section>

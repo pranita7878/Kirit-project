@@ -1,0 +1,26 @@
+
+:host { display: block; }
+.success-page { min-height: 70vh; padding: 55px 5%; display: flex; justify-content: center; align-items: flex-start; }
+.success-card { width: 100%; max-width: 620px; padding: 38px; border-radius: 23px; border: 1px solid #ffffff18; background: radial-gradient(ellipse at top,#6d28d91c,transparent 50%),#ffffff04; box-shadow: 0 25px 80px #0003; text-align: center; }
+.success-icon { width: 65px; height: 65px; margin: 0 auto 25px; display: grid; place-items: center; border-radius: 50%; background: #10b98120; border: 1px solid #34d39970; color: #6ee7b7; font-size: 32px; box-shadow: 0 0 35px #10b98120; }
+.eyebrow { color: #6ee7b7; font-size: 10px; font-weight: 800; letter-spacing: 2px; }
+.success-card h1 { font-size: clamp(28px,4vw,39px); letter-spacing: -1px; margin: 14px 0; }
+.success-description { color: #9ba7c1; font-size: 13px; line-height: 1.9; }
+.order-number { padding: 18px; margin: 25px 0; border-radius: 12px; border: 1px dashed #8b5cf655; background: #8b5cf60d; display: flex; flex-direction: column; gap: 8px; }
+.order-number span { color: #929eb6; font-size: 9px; letter-spacing: 1.5px; }
+.order-number strong { font-size: 21px; color: #c4b5fd; letter-spacing: 1px; }
+.success-details { border: 1px solid #ffffff12; border-radius: 12px; padding: 18px; }
+.success-details > div { display: flex; justify-content: space-between; align-items: start; gap: 15px; padding: 10px 0; text-align: left; }
+.success-details > div + div { border-top: 1px solid #ffffff0b; }
+.success-details span { color: #929eb6; font-size: 12px; }
+.success-details strong { color: #e2e8f0; font-size: 12px; text-align: right; overflow-wrap: anywhere; }
+.ordered-courses { margin-top: 25px; text-align: left; }
+.ordered-courses h2 { font-size: 16px; margin-bottom: 12px; }
+.ordered-course { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid #ffffff10; }
+.ordered-course > span { font-size: 22px; }
+.ordered-course > div { flex: 1; display: flex; flex-direction: column; gap: 5px; }
+.ordered-course strong, .ordered-course b { font-size: 12px; }
+.ordered-course small { color: #929eb6; font-size: 10px; }
+.demo-note { color: #fbbf24; font-size: 11px; line-height: 1.8; margin: 23px 0; }
+.success-button { display: inline-flex; justify-content: center; padding: 14px 23px; border-radius: 11px; background: linear-gradient(110deg,#7c3aed,#4f46e5); color: white; text-decoration: none; font-weight: 750; font-size: 13px; }
+@media(max-width:500px) { .success-card { padding: 25px 17px; } .success-details { padding: 12px; } }

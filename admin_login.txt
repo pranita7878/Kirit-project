@@ -1,0 +1,14 @@
+Your demo credentials will still display correctly:
+- Email: admin@edupro.com
+- Password: Admin@123
+
+Firebase configuration 
+
+const firebaseConfig = {
+  apiKey: "YOUR_API_KEY",
+  authDomain: "edupro-c8899.firebaseapp.com",
+  projectId: "edupro-c8899",
+  storageBucket: "YOUR_STORAGE_BUCKET",
+  messagingSenderId: "YOUR_SENDER_ID",
+  appId: "YOUR_APP_ID"
+};

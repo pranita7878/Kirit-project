@@ -1,0 +1,98 @@
+<section class="auth-page">
+  <div class="auth-card">
+
+    <h1>
+      {{
+        isAdminLogin
+          ? 'Admin Login'
+          : isSignup
+            ? 'Create your account'
+            : 'Welcome back'
+      }}
+    </h1>
+
+    <p>
+      {{
+        isAdminLogin
+          ? 'Login to access the EduPro administration dashboard.'
+          : isSignup
+            ? 'Join EduPro and start learning today.'
+            : 'Login to continue learning.'
+      }}
+    </p>
+
+    <form (ngSubmit)="submit()" #authForm="ngForm">
+
+      <label *ngIf="isSignup">Full name</label>
+      <input
+        *ngIf="isSignup"
+        type="text"
+        name="name"
+        [(ngModel)]="name"
+        placeholder="Enter your name"
+        required>
+
+      <label *ngIf="isSignup">Phone</label>
+      <input
+        *ngIf="isSignup"
+        type="text"
+        name="phone"
+        [(ngModel)]="phone"
+        placeholder="Enter your phone number">
+
+      <label>Email address</label>
+      <input
+        type="email"
+        name="email"
+        [(ngModel)]="email"
+        placeholder="Enter your email"
+        required
+        email>
+
+      <label>Password</label>
+      <input
+        type="password"
+        name="password"
+        [(ngModel)]="password"
+        placeholder="Enter password"
+        required
+        minlength="8">
+
+      <button type="submit" [disabled]="authForm.invalid || loading">
+        {{
+          loading
+            ? 'Please wait...'
+            : isAdminLogin
+              ? 'Admin Login'
+              : isSignup
+                ? 'Create Account'
+                : 'Login'
+        }}
+      </button>
+
+    </form>
+
+    <p class="message" *ngIf="message">{{ message }}</p>
+
+    <p *ngIf="isAdminLogin">
+      Demo admin: admin&#64;edupro.com / Admin&#64;123
+    </p>
+
+    <p class="switch" *ngIf="!isAdminLogin">
+      {{ isSignup ? 'Already have an account?' : "Don't have an account?" }}
+
+      <a [routerLink]="isSignup ? '/login' : '/signup'">
+        {{ isSignup ? 'Login' : 'Signup' }}
+      </a>
+    </p>
+
+    <p class="switch" *ngIf="isAdminLogin">
+      <a routerLink="/">Back to website</a>
+    </p>
+
+    <p class="switch" *ngIf="!isAdminLogin">
+      <a routerLink="/admin-login">Admin Login</a>
+    </p>
+
+  </div>
+</section>

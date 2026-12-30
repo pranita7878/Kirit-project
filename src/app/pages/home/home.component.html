@@ -1,0 +1,202 @@
+<section class="hero">
+  <div class="hero-glow glow-one"></div>
+  <div class="hero-glow glow-two"></div>
+
+  <div class="hero-content">
+    <div class="eyebrow">
+      <span class="status-dot"></span>
+      YOUR JOURNEY STARTS HERE
+    </div>
+
+    <h1>
+      Master the skills.<br />
+      <span>Build your future.</span>
+    </h1>
+
+    <p class="hero-description">
+      Learn programming, web development, data science and more
+      with practical courses designed to help you grow.
+    </p>
+
+    <div class="hero-actions">
+      <a routerLink="/courses" class="btn btn-primary">
+        Explore courses <span>→</span>
+      </a>
+
+      <a routerLink="/cart" class="btn btn-secondary">
+        View cart
+      </a>
+    </div>
+
+    <div class="hero-stats">
+      <div>
+        <strong>50K+</strong>
+        <span>Happy learners</span>
+      </div>
+      <div>
+        <strong>100+</strong>
+        <span>Online courses</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="visual-card main-visual-card">
+      <div class="visual-top">
+        <span class="window-dot"></span>
+        <span class="window-dot"></span>
+        <span class="window-dot"></span>
+        <span class="visual-label">LEARNING DASHBOARD</span>
+      </div>
+
+      <div class="code-window">
+        <div>
+          <span class="code-purple">const</span> future = &#123;
+        </div>
+        <div class="code-indent">
+          skills: <span class="code-green">'advanced'</span>,
+        </div>
+        <div class="code-indent">
+          mindset: <span class="code-green">'growth'</span>,
+        </div>
+        <div class="code-indent">
+          success: <span class="code-blue">true</span>
+        </div>
+        <div>&#125;;</div>
+
+        <div class="code-space"></div>
+
+        <div>
+          <span class="code-purple">function</span>
+          <span class="code-blue">buildFuture</span>() &#123;
+        </div>
+        <div class="code-indent">
+          return <span class="code-green">'Keep learning!'</span>;
+        </div>
+        <div>&#125;</div>
+      </div>
+
+      <div class="progress-info">
+        <span>Your next big skill</span>
+        <strong>Web Development</strong>
+      </div>
+
+      <div class="progress-track">
+        <div class="progress-value"></div>
+      </div>
+    </div>
+
+    <div class="floating-card floating-top">
+      <span class="floating-icon purple-icon">✦</span>
+      <div>
+        <strong>Learn by doing</strong>
+        <span>Build real projects</span>
+      </div>
+    </div>
+
+    <div class="floating-card floating-bottom">
+      <span class="floating-icon green-icon">✓</span>
+      <div>
+        <strong>Career-ready skills</strong>
+        <span>One lesson at a time</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="benefits">
+  <div class="benefit">
+    <span class="benefit-icon">⚡</span>
+    <div>
+      <h3>Learn at your pace</h3>
+      <p>Study whenever it suits you.</p>
+    </div>
+  </div>
+
+  <div class="benefit">
+    <span class="benefit-icon">⌘</span>
+    <div>
+      <h3>Practical projects</h3>
+      <p>Turn knowledge into real skills.</p>
+    </div>
+  </div>
+
+  <div class="benefit">
+    <span class="benefit-icon">♧</span>
+    <div>
+      <h3>Lifetime access</h3>
+      <p>Return to your courses anytime.</p>
+    </div>
+  </div>
+</section>
+
+<section class="courses-section" id="courses">
+  <div class="section-heading">
+    <div>
+      <span class="section-eyebrow">OUR LEARNING LIBRARY</span>
+      <h2>Explore popular <span>courses.</span></h2>
+      <p>Choose a skill. Start learning. Create your future.</p>
+    </div>
+
+    <a routerLink="/courses" class="view-all">
+      View all courses <span>→</span>
+    </a>
+  </div>
+
+  <div class="course-grid udemy-course-grid">
+    @for (course of courses; track course.id) {
+      <article class="course-card udemy-course-card">
+        <div class="course-image udemy-course-image">
+          <a class="course-detail-image-link" [routerLink]="['/courses', course.id]" [attr.aria-label]="'View details for ' + course.title"><img [src]="course.image" [alt]="course.title" loading="lazy" /></a>
+          <button
+            type="button"
+            class="course-wishlist-btn"
+            [class.is-saved]="isInWishlist(course.id)"
+            (click)="toggleWishlist(course)"
+            [attr.aria-pressed]="isInWishlist(course.id)"
+            [attr.aria-label]="isInWishlist(course.id) ? 'Remove ' + course.title + ' from wishlist' : 'Add ' + course.title + ' to wishlist'"
+            [title]="isInWishlist(course.id) ? 'Remove from wishlist' : 'Add to wishlist'">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="course-body udemy-course-body">
+          <h3 class="udemy-course-title"><a [routerLink]="['/courses', course.id]">{{ course.title }}</a></h3>
+          <p class="udemy-instructor">EduPro · {{ course.category }}</p>
+
+          <div class="udemy-price-row">
+            <strong>₹{{ course.price }}</strong>
+            @if (course.originalPrice && course.originalPrice > course.price) {
+              <del>₹{{ course.originalPrice }}</del>
+            }
+            <button type="button" class="udemy-cart-btn" (click)="addToCart(course)">
+              Add to cart
+            </button>
+          </div>
+        </div>
+      </article>
+    } @empty {
+      <p class="empty-courses">Courses will be available soon.</p>
+    }
+  </div>
+</section>
+
+<section class="cta-section">
+  <div class="cta-content">
+    <span class="section-eyebrow">YOUR NEXT CHAPTER STARTS NOW</span>
+    <h2>
+      Invest in yourself.<br />
+      <span>Grow without limits.</span>
+    </h2>
+    <p>
+      Start building skills that open doors to new opportunities.
+    </p>
+    <a routerLink="/courses" class="btn btn-primary">
+      Start learning today <span>→</span>
+    </a>
+  </div>
+
+  <div class="cta-decoration">Edu<span>Pro</span></div>
+</section>

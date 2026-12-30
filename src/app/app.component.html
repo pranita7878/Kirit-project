@@ -1,0 +1,12 @@
+
+@if (!router.url.startsWith('/admin')) {
+  <app-header></app-header>
+}
+
+<main>
+  <router-outlet></router-outlet>
+</main>
+
+@if (!router.url.startsWith('/admin')) {
+  <app-footer></app-footer>
+}

@@ -1,0 +1,111 @@
+
+<section class="checkout-page">
+  <div class="checkout-heading">
+    <span class="eyebrow">ALMOST THERE</span>
+    <h1>Complete your <span>enrollment.</span></h1>
+    <p>Fill in your details to place your demo order.</p>
+  </div>
+
+  @if (items.length > 0) {
+    <div class="checkout-layout">
+      <form class="checkout-form" #checkoutForm="ngForm"
+        (ngSubmit)="placeOrder()" novalidate>
+        <div class="form-section">
+          <div class="step-heading"><span>01</span><div><h2>Your information</h2><p>Where we can reach you about your courses.</p></div></div>
+
+          <label for="name">Full name *</label>
+          <input id="name" name="name" [(ngModel)]="name"
+            #nameField="ngModel" required minlength="2"
+            placeholder="Enter your full name" autocomplete="name">
+          @if (nameField.invalid && nameField.touched) {
+            <small class="field-error">Please enter your name.</small>
+          }
+
+          <label for="email">Email address *</label>
+          <input id="email" name="email" [(ngModel)]="email"
+            #emailField="ngModel" required email type="email"
+            placeholder="you@example.com" autocomplete="email">
+          @if (emailField.invalid && emailField.touched) {
+            <small class="field-error">Enter a valid email address.</small>
+          }
+
+          <label for="phone">Phone number *</label>
+          <input id="phone" name="phone" [(ngModel)]="phone"
+            #phoneField="ngModel" required
+            pattern="[0-9+() -]{10,16}"
+            placeholder="+91 98765 43210" autocomplete="tel">
+          @if (phoneField.invalid && phoneField.touched) {
+            <small class="field-error">Enter a valid phone number.</small>
+          }
+
+          <label for="address">Address *</label>
+          <textarea id="address" name="address" [(ngModel)]="address"
+            #addressField="ngModel" required minlength="5"
+            rows="3" placeholder="Enter your billing address"
+            autocomplete="street-address"></textarea>
+          @if (addressField.invalid && addressField.touched) {
+            <small class="field-error">Please enter your address.</small>
+          }
+        </div>
+
+        <div class="form-section">
+          <div class="step-heading"><span>02</span><div><h2>Payment method</h2><p>Choose a demo payment option.</p></div></div>
+
+          <label class="payment-option">
+            <input type="radio" name="paymentMethod"
+              [(ngModel)]="paymentMethod" value="demo" required>
+            <span class="payment-symbol">🧪</span>
+            <span class="payment-copy"><strong>Demo payment</strong><small>Test the checkout without a real charge.</small></span>
+            <span class="radio-dot"></span>
+          </label>
+
+          <label class="payment-option">
+            <input type="radio" name="paymentMethod"
+              [(ngModel)]="paymentMethod" value="upi-demo">
+            <span class="payment-symbol">📱</span>
+            <span class="payment-copy"><strong>UPI (demo only)</strong><small>No actual UPI transaction will occur.</small></span>
+            <span class="radio-dot"></span>
+          </label>
+        </div>
+
+        @if (errorMessage) {
+          <div class="checkout-error" role="alert">{{ errorMessage }}</div>
+        }
+
+        <button type="submit" class="place-order-btn"
+          [disabled]="submitting">
+          {{ submitting ? 'Processing...' : 'Place Demo Order · ₹' + total }}
+          <span>→</span>
+        </button>
+
+        <p class="demo-disclaimer">This is a demo checkout. No real payment is collected.</p>
+      </form>
+
+      <aside class="checkout-summary">
+        <span class="eyebrow">YOUR ORDER</span>
+        <h2>Order summary</h2>
+
+        @for (item of items; track item.id) {
+          <div class="summary-course">
+            <img [src]="item.image" [alt]="item.title">
+            <div class="summary-course-info">
+              <strong>{{ item.title }}</strong>
+              <small>Qty: {{ item.quantity }}</small>
+            </div>
+            <b>₹{{ item.price * item.quantity }}</b>
+          </div>
+        }
+
+        <div class="summary-total"><span>Total payable</span><strong>₹{{ total }}</strong></div>
+        <a routerLink="/cart" class="back-cart">← Return to cart</a>
+        <div class="checkout-assurance">✓ Instant digital access<br>✓ Learn at your own pace<br>✓ Lifetime course access</div>
+      </aside>
+    </div>
+  } @else {
+    <div class="checkout-empty">
+      <h2>Your cart is empty</h2>
+      <p>Add a course before proceeding to checkout.</p>
+      <a routerLink="/courses" class="place-order-link">Explore Courses →</a>
+    </div>
+  }
+</section>

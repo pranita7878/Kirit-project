@@ -1,0 +1,74 @@
+
+<section class="wishlist-page">
+
+  <div class="wishlist-header">
+    <h1>My Wishlist ♡</h1>
+    <p>Your favourite courses are saved here.</p>
+  </div>
+
+  @if (wishlistItems.length > 0) {
+
+    <div class="wishlist-count">
+      {{ wishlistItems.length }} Saved Courses
+    </div>
+
+    <div class="wishlist-grid">
+
+      @for (course of wishlistItems; track course.id) {
+
+        <div class="wishlist-card">
+
+          <img
+            [src]="course.image"
+            [alt]="course.title"
+          >
+
+          <div class="wishlist-content">
+
+            <h2>{{ course.title }}</h2>
+
+            <p>{{ course.description }}</p>
+
+            <h3>₹{{ course.price }}</h3>
+
+            <div class="wishlist-actions">
+
+              <button
+                class="remove-btn"
+                (click)="removeCourse(course.id)">
+                Remove ♡
+              </button>
+
+              <a routerLink="/courses" class="view-btn">
+                View Courses
+              </a>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      }
+
+    </div>
+
+  } @else {
+
+    <div class="empty-wishlist">
+
+      <div class="heart-icon">♡</div>
+
+      <h2>Your Wishlist is Empty</h2>
+
+      <p>You haven't saved any courses yet.</p>
+
+      <a routerLink="/courses" class="browse-btn">
+        Browse Courses
+      </a>
+
+    </div>
+
+  }
+
+</section>

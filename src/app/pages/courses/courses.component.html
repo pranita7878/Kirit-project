@@ -1,0 +1,93 @@
+
+<section class="catalog-page">
+  <div class="catalog-hero">
+    <span class="eyebrow">THE EDUPro LEARNING LIBRARY</span>
+    <h1>Find your next <span>superpower.</span></h1>
+    <p>Expert-led courses to turn your curiosity into practical skills.</p>
+
+    <div class="search-box">
+      <span>⌕</span>
+      <input type="search" placeholder="Search courses or skills..."
+        [value]="searchTerm"
+        (input)="searchTerm = $any($event.target).value">
+      <span class="search-hint">SEARCH</span>
+    </div>
+  </div>
+
+  <div class="catalog-content">
+    <div class="catalog-toolbar">
+      <div class="filters">
+        @for (category of categories; track category) {
+          <button class="filter-btn"
+            [class.selected]="selectedCategory === category"
+            (click)="selectCategory(category)">
+            {{ category }}
+          </button>
+        }
+      </div>
+      <span class="results-count">{{ filteredCourses.length }} courses</span>
+    </div>
+
+    @if (message) {
+      <div class="toast" role="status">
+        ✓ {{ message }}
+        <a [routerLink]="messageLink">{{ messageLinkLabel }}</a>
+      </div>
+    }
+
+    <div class="course-grid udemy-course-grid">
+      @for (course of filteredCourses; track course.id) {
+        <article class="course-card udemy-course-card">
+          <div class="course-image udemy-course-image">
+            <a class="course-detail-image-link" [routerLink]="['/courses', course.id]" [attr.aria-label]="'View details for ' + course.title"><img [src]="course.image" [alt]="course.title" loading="lazy"></a>
+            <span class="udemy-level">{{ course.level }}</span>
+            <button
+              type="button"
+              class="course-wishlist-btn"
+              [class.is-saved]="isInWishlist(course.id)"
+              (click)="toggleWishlist(course)"
+              [attr.aria-pressed]="isInWishlist(course.id)"
+              [attr.aria-label]="isInWishlist(course.id) ? 'Remove ' + course.title + ' from wishlist' : 'Add ' + course.title + ' to wishlist'"
+              [title]="isInWishlist(course.id) ? 'Remove from wishlist' : 'Add to wishlist'">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z" />
+              </svg>
+            </button>
+          </div>
+
+          <div class="course-body udemy-course-body">
+            <h2 class="udemy-course-title"><a [routerLink]="['/courses', course.id]">{{ course.title }}</a></h2>
+            <p class="udemy-instructor">EduPro · {{ course.category }}</p>
+
+            <div class="udemy-course-duration">◷ {{ course.duration }} · Lifetime access</div>
+            <a class="course-details-link" [routerLink]="['/courses', course.id]">View details →</a>
+
+            <div class="udemy-price-row">
+              <strong>₹{{ course.price }}</strong>
+              @if (course.originalPrice && course.originalPrice > course.price) {
+                <del>₹{{ course.originalPrice }}</del>
+              }
+              <button type="button" class="udemy-cart-btn"
+                (click)="add(course)" [attr.aria-label]="'Add ' + course.title + ' to cart'">
+                Add to cart
+              </button>
+            </div>
+          </div>
+        </article>
+      } @empty {
+        <div class="no-results">
+          <span>⌕</span>
+          <h2>No courses found</h2>
+          <p>Try another search or category.</p>
+          <button class="add-btn" (click)="searchTerm = ''; selectCategory('All')">Clear filters</button>
+        </div>
+      }
+    </div>
+
+    <div class="catalog-cart-link">
+      <a routerLink="/cart" class="btn btn-primary">
+        View Cart ({{ cart.getCount() }} items) →
+      </a>
+    </div>
+  </div>
+</section>
