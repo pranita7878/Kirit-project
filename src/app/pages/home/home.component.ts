@@ -1,5 +1,5 @@
 import { Component, OnInit, inject } from '@angular/core';
-import { DecimalPipe } from '@angular/common';
+
 import { Router, RouterLink } from '@angular/router';
   
 import { AuthService } from '../../services/auth.service';
@@ -10,7 +10,7 @@ import { WishlistService } from '../../services/wishlist.service';
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [RouterLink, DecimalPipe],
+  imports: [RouterLink],
   templateUrl: './home.component.html',
   styleUrl: './home.component.css'
 })
@@ -35,7 +35,7 @@ export class HomeComponent implements OnInit {
 
     this.courseService.getCourses().subscribe({
       next: (rows) => {
-        this.courses = Array.isArray(rows) ? rows.slice(0, 6) : [];
+        this.courses = Array.isArray(rows) ? rows.slice(0, 5) : [];
         this.loading = false;
       },
       error: (error) => {

@@ -1,0 +1,118 @@
+
+<main class="profile-page">
+  <section class="profile-shell">
+
+    <!-- Page Header -->
+    <div class="profile-heading">
+      <div class="heading-icon">✦</div>
+
+      <div>
+        <p class="eyebrow">YOUR ACCOUNT</p>
+        <h1>Edit Profile</h1>
+        <p class="heading-description">
+          Manage your personal information and keep your account up to date.
+        </p>
+      </div>
+    </div>
+
+    <!-- Profile Card -->
+    <div class="profile-card">
+
+      <div class="card-heading">
+        <div>
+          <h2>Personal Information</h2>
+          <p>Update the details associated with your EduPro account.</p>
+        </div>
+
+        <span class="account-badge">Account Details</span>
+      </div>
+
+      <form #profileForm="ngForm"
+            (ngSubmit)="saveProfile()"
+            novalidate>
+
+        <div class="form-grid">
+
+          <!-- Full Name -->
+          <label class="form-field full-width">
+            <span>Full Name <b>*</b></span>
+
+            <input
+              type="text"
+              name="fullName"
+              [(ngModel)]="fullName"
+              placeholder="Enter your full name"
+              required
+              maxlength="100"
+              autocomplete="name">
+          </label>
+
+          <!-- Email -->
+          <label class="form-field">
+            <span>Email Address <b>*</b></span>
+
+            <input
+              type="email"
+              name="email"
+              [(ngModel)]="email"
+              placeholder="Enter your email address"
+              required
+              email
+              autocomplete="email">
+          </label>
+
+          <!-- Phone -->
+          <label class="form-field">
+            <span>Phone Number</span>
+
+            <input
+              type="tel"
+              name="phone"
+              [(ngModel)]="phone"
+              placeholder="Enter your phone number"
+              maxlength="15"
+              autocomplete="tel">
+          </label>
+
+        </div>
+
+        <!-- Success / Error Message -->
+        @if (message) {
+          <div
+            class="form-message"
+            [class.success]="messageType === 'success'"
+            [class.error]="messageType === 'error'">
+
+            {{ message }}
+
+          </div>
+        }
+
+        <!-- Buttons -->
+        <div class="form-actions">
+
+          <a routerLink="/" class="cancel-btn">
+            Cancel
+          </a>
+
+          <button
+            type="submit"
+            class="save-btn"
+            [disabled]="loading || profileForm.invalid">
+
+            {{ loading ? 'Saving...' : 'Save Changes' }}
+
+          </button>
+
+        </div>
+
+      </form>
+
+    </div>
+
+    <p class="profile-note">
+      Your profile information is saved with your EduPro account.
+    </p>
+
+  </section>
+</main>

@@ -11,7 +11,7 @@ import { ContactComponent } from './pages/contact/contact.component';
 import { AuthComponent } from './pages/auth/auth.component';
 import { WishlistComponent } from './pages/wishlist/wishlist.component';
 import { AdminComponent } from './pages/admin/admin.component';
-
+import { ProfileComponent } from './pages/profile/profile.component';
 import { adminGuard } from './guards/admin.guard';
 import { authGuard } from './guards/auth.guard';
 
@@ -34,7 +34,7 @@ export const routes: Routes = [
     component: AdminComponent,
     canActivate: [adminGuard]
   },
-
+  { path: 'profile', component: ProfileComponent, canActivate: [authGuard] },
   { path: 'wishlist', component: WishlistComponent },
   { path: '**', redirectTo: '' }
 ];

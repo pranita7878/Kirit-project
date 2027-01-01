@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { ApiService } from '../../services/api.service';
+import { CourseService, SAMPLE_COURSES } from '../../services/course.service';
       
 interface Category { category_id: number; category_name: string; }
 
@@ -33,7 +34,7 @@ export class AdminComponent implements OnInit {
   tableEditData: any = {};
   tableEditSaving = false;
 
-  constructor(private api: ApiService, private router: Router) {}
+  constructor(private api: ApiService, private router: Router, private courseService: CourseService) {}
 
   ngOnInit(): void { this.loadCategories(); }
 
@@ -149,20 +150,50 @@ export class AdminComponent implements OnInit {
     this.api.get<any>(`/admin/tables/${table}`).subscribe({
       next: response => {
         this.tableData = [...(response.data || [])];
+        // Show five course rows in the admin catalogue even on a fresh database.
+        // Sample rows are clearly marked and are read-only until saved as real records.
+        if (table === 'courses' && this.tableData.length < 5) {
+          const existingIds = new Set(this.tableData.map((row: any) => Number(row.course_id ?? row.id)));
+          const samples = this.courseService.getSampleCourses().filter(course => !existingIds.has(course.id)).slice(0, 5 - this.tableData.length);
+          this.tableData.push(...samples.map(course => ({
+            course_id: course.id, title: course.title, category_id: course.category_id ?? 1, category: course.category,
+            description: course.description, price: course.price, duration: course.duration,
+            level: course.level, image: course.image, created_at: ['2025-01-12', '2025-02-08', '2025-03-16', '2025-04-21', '2025-05-09'][this.courseService.getSampleCourses().findIndex(item => item.id === course.id)] || '2025-01-01', is_demo: true
+          })));
+        }
         const idField = table === 'category' ? 'category_id' : table === 'courses' ? 'course_id' : table === 'orders' ? 'record_id' : table === 'order_items' ? 'order_item_id' : table === 'users' ? 'user_id' : table === 'admin' ? 'admin_id' : table === 'contact' ? 'contact_id' : table === 'checkout' ? 'checkout_id' : '';
         // Always sort numeric primary keys in ascending order, regardless of API row order.
         if (idField) {
           this.tableData.sort((a: any, b: any) => Number(a[idField] ?? 0) - Number(b[idField] ?? 0));
         }
-        if (this.tableData.length) this.tableColumns = Object.keys(this.tableData[0]).filter(column => !(table === 'orders' && column === 'record_id'));
+        if (this.tableData.length) {
+          this.tableColumns = Object.keys(this.tableData[0]).filter(column => column !== 'is_demo' && !(table === 'orders' && column === 'record_id'));
+          if (table === 'courses' && !this.tableColumns.includes('created_at')) this.tableColumns.push('created_at');
+        }
         this.tableLoading = false;
       },
-      error: err => { this.tableError = err.error?.message || 'Unable to load database table.'; this.tableLoading = false; }
+      error: err => {
+        if (table === 'courses') {
+          this.tableData = this.courseService.getSampleCourses().map(course => ({ course_id: course.id, title: course.title, category_id: course.category_id ?? 1, category: course.category, description: course.description, price: course.price, duration: course.duration, level: course.level, image: course.image, created_at: ['2025-01-12', '2025-02-08', '2025-03-16', '2025-04-21', '2025-05-09'][this.courseService.getSampleCourses().findIndex(item => item.id === course.id)] || '2025-01-01', is_demo: true }));
+          this.tableColumns = ['course_id', 'title', 'category_id', 'category', 'description', 'price', 'duration', 'level', 'image', 'created_at'];
+          this.tableError = '';
+        } else {
+          this.tableError = err.error?.message || 'Unable to load database table.';
+        }
+        this.tableLoading = false;
+      }
     });
   }
 
   editTableRecord(row: any): void {
     this.cancelTableEdit();
+    if (row.is_demo && this.selectedTable === 'courses') {
+      this.editingTableRow = { ...row, __primaryKey: 'course_id', __id: row.course_id, __isDemo: true };
+      this.tableEditFields = ['title', 'category_id', 'category', 'description', 'price', 'duration', 'level', 'image'];
+      this.tableEditData = {};
+      this.tableEditFields.forEach(key => this.tableEditData[key] = row[key] ?? '');
+      return;
+    }
     const table = String(this.selectedTable || '').toLowerCase();
     if (table === 'category') { this.editCategory(row); return; }
     if (table === 'courses') { this.editCourse(row); return; }
@@ -183,6 +214,16 @@ export class AdminComponent implements OnInit {
 
   saveTableRecord(): void {
     if (!this.editingTableRow) return;
+    if (this.editingTableRow.__isDemo) {
+      const title = String(this.tableEditData.title || '').trim();
+      if (!title) { alert('Course title is required.'); return; }
+      const updated = { ...this.tableEditData, title, category_id: Number(this.tableEditData.category_id || 1), price: Number(this.tableEditData.price || 0), id: Number(this.editingTableRow.__id) };
+      this.courseService.updateSampleCourse(Number(this.editingTableRow.__id), updated);
+      alert('Sample course updated successfully. Changes are saved in this browser and shown on the public course pages.');
+      this.cancelTableEdit();
+      this.refreshTable();
+      return;
+    }
     this.tableEditSaving = true;
     this.api.put<any>(`/admin/tables/${this.selectedTable}/${this.editingTableRow.__id}`, this.tableEditData).subscribe({
       next: response => { this.tableEditSaving = false; alert(response.message || 'Record updated.'); this.cancelTableEdit(); this.refreshTable(); },
@@ -191,6 +232,13 @@ export class AdminComponent implements OnInit {
   }
 
   deleteTableRecord(row: any): void {
+    if (row.is_demo && this.selectedTable === 'courses') {
+      if (!confirm(`Delete sample course \"${row.title}\"? It will be removed from the public course pages in this browser.`)) return;
+      this.courseService.deleteSampleCourse(Number(row.course_id));
+      alert('Sample course deleted from this browser catalogue.');
+      this.refreshTable();
+      return;
+    }
     if (this.selectedTable === 'category') { this.deleteCategory(row); return; }
     if (this.selectedTable === 'courses') { this.deleteCourse(row); return; }
     const primaryKeys: any = { admin: 'admin_id', users: 'user_id', customer: 'customer_id', contact: 'contact_id', orders: 'record_id', order_items: 'order_item_id', checkout: 'checkout_id' };
@@ -217,6 +265,13 @@ export class AdminComponent implements OnInit {
   formatTableName(value: string): string { return value ? value.replace(/_/g, ' ').replace(/\b\w/g, x => x.toUpperCase()) : 'Dashboard'; }
   formatColumnName(value: string): string { return this.formatTableName(value); }
   getTableIcon(table: string): string { const icons: any = { admin: '♙', users: '♙', customer: '♧', category: '▦', courses: '▤', orders: '🛒', order_items: '▧', checkout: '✓', contact: '✉' }; return icons[table] || '▤'; }
-  isImage(value: any): boolean { return typeof value === 'string' && (value.startsWith('data:image/') || /\.(jpg|jpeg|png|gif|webp|svg)(\?.*)?$/i.test(value)); }
+  isImage(value: any): boolean { return typeof value === 'string' && (value.startsWith('data:image/') || /\.(jpg|jpeg|png|gif|webp|svg)(\?.*)?$/i.test(value) || /^(https?:|blob:|\/)/i.test(value)); }
+
+  getImageSrc(value: any): string {
+    if (typeof value !== 'string' || !value.trim()) return '';
+    const image = value.trim();
+    if (/^(https?:|data:image\/|blob:|\/)/i.test(image)) return image;
+    return `/uploads/${image.replace(/^uploads\//i, '')}`;
+  }
   logout(): void { localStorage.removeItem('edupro_admin_token'); localStorage.removeItem('edupro_admin'); this.router.navigate(['/admin-login']); }
 }
